@@ -1,0 +1,25 @@
+name: 我要上诉 · Appeal
+description: 另起一案，自动办结。续集请回原帖。New case. Return to the original for sequels.
+title: "[Appeal] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这是独立上诉。** 机器人会用中文回复并关闭这张新单。真实问题请去[人工服务台](https://github.com/Show-o4210/ClosedSource/issues/1)，请勿提交敏感信息。
+        想看续集？等机器人把你的原 Issue 以 **Not planned** 关闭，再重开原帖，或在原帖单独评论 `/appeal`。两种方式共用两幕，每轮等回执再继续。
+
+        **This opens a separate case** with a Chinese reply and automatic closure. No sensitive details, please.
+        For sequels, wait for the bot to close your issue as **Not planned**. Reopen it or comment only `/appeal` there. Both methods share two acts. Wait for each reply.
+  - type: textarea
+    id: message
+    attributes:
+      label: 上诉理由 / Grounds for appeal
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 参与确认 / Consent
+      options:
+        - label: 我知道这张工单会被自动关闭。I understand this will be closed automatically.
+          required: true

@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Closed Source · 工单办结处</title>
+<style>
+:root {
+  --ink:#103c35; --paper:#f8efd6; --gold:#f9c458; --red:#bb3425; --hair:#486254;
+  --serif:"Source Han Serif SC Heavy","Noto Serif SC","Songti SC",STSong,SimSun,serif;
+  --mono:"Cascadia Mono",Consolas,monospace;
+  color:var(--paper); font:16px/1.5 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {
+  margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;
+  background:
+    repeating-linear-gradient(135deg,#0001 0 1px,transparent 1px 5px),
+    radial-gradient(ellipse farthest-side at 45% 40%,#246055,#103c35 75%,#0b312e);
+}
+main {width:min(940px,92vw);margin:clamp(24px,5vh,64px) auto}
+header,.brand,.service,.heading,.sign,.actions,.steps,.round {display:flex;align-items:center}
+header,.heading,.sign {justify-content:space-between}
+header {margin-bottom:24px}
+.brand {gap:12px}
+.brand strong {font:900 clamp(22px,3vw,32px)/1 Arial,sans-serif;letter-spacing:-1px}
+.brand span {border-left:1px solid #f8efd680;padding-left:14px;letter-spacing:.15em}
+.service {font-size:14px;gap:9px}
+.service::before {content:"";width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 9px #f9c45888}
+.ticket {
+  display:grid;grid-template-columns:31% minmax(0,1fr);color:var(--ink);position:relative;
+  filter:drop-shadow(0 3px 0 #b8995e) drop-shadow(0 15px 14px #041d1c66);
+}
+.stub,.copy {
+  background-image:radial-gradient(#66420a13 .6px,transparent 1px),linear-gradient(105deg,transparent 50%,#ba8e4314);
+  background-size:4px 4px,100% 100%;
+}
+.stub {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:30px 10px;text-align:center;background-color:#f5d789;
+  border-right:2px dashed #8d713e88;
+  mask:radial-gradient(circle at 0 50%,transparent 5px,#000 5.5px) 0 0/100% 20px;
+}
+.stub strong {font:900 24px/1.25 var(--serif);letter-spacing:.14em}
+.stub p {font:700 12px/1.5 var(--mono);letter-spacing:.12em;margin:7px 0}
+.art {display:block;width:min(100%,246px);margin:12px 0}
+#beetle {animation:bob 3.3s ease-in-out infinite}
+#eyes {transform-origin:130px 99px;animation:blink 4.2s infinite}
+@keyframes blink {0%,35%,39%,100% {transform:scaleY(1)} 37% {transform:scaleY(.07)}}
+@keyframes bob {0%,100% {transform:translateY(1px)} 50% {transform:translateY(-4px)}}
+.issued #glass,.issued #exhibits {animation:drop .5s ease-out both}
+@keyframes drop {from {opacity:0;transform:translateY(-25px)}}
+.copy {
+  background-color:var(--paper);padding:34px clamp(24px,4vw,50px);
+  display:flex;flex-direction:column;justify-content:space-between;
+  mask:radial-gradient(circle at 100% 50%,transparent 5px,#000 5.5px) 0 0/100% 20px;
+}
+.heading {gap:8px;padding-bottom:20px;border-bottom:5px double var(--ink)}
+h1 {margin:0;font:900 clamp(26px,3.4vw,39px)/1.25 var(--serif);letter-spacing:.1em}
+.heading small,.stamp small {font:700 12px/1 var(--mono);letter-spacing:.12em}
+.serial {text-align:right;color:var(--red);font:700 clamp(13px,1.6vw,18px)/1.4 var(--mono)}
+.serial::before {
+  content:"";display:block;height:29px;margin:0 0 6px auto;width:135px;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 8px,var(--ink) 8px 13px,transparent 13px 15px,var(--ink) 15px 16px,transparent 16px 19px);
+}
+.subject {display:flex;align-items:baseline;gap:18px;padding:18px 0;border-bottom:1px solid #103c3566;overflow-wrap:anywhere}
+.label,label {font-size:14px;font-weight:700;color:var(--hair);letter-spacing:.14em;white-space:nowrap}
+#topic {font-size:18px}
+.opinion {padding:20px 0 24px}
+#answer {margin:6px 0 0;font:900 clamp(24px,3vw,33px)/1.48 var(--serif);min-height:2.96em;overflow-wrap:anywhere}
+.sign {padding:17px 0 0;border-top:1px dashed #103c3577}
+.steps {gap:22px}
+.round {flex-direction:column;gap:5px;font-weight:700;font-size:14px;color:var(--hair)}
+.round::before {content:"";display:block;border:1.5px solid currentColor;width:9px;height:9px;border-radius:50%}
+.round.past::before,.round.current::before {background:currentColor}
+.round.current {color:var(--red)}
+.round.current::before {outline:1.5px solid;outline-offset:3px}
+.stamp {
+  margin-left:auto;
+  color:var(--red);transform:rotate(-9deg);border:4px solid;border-radius:6px;
+  outline:1px solid;outline-offset:-8px;padding:10px 17px;display:grid;gap:3px;text-align:center;
+  font:900 clamp(23px,3vw,31px)/1.2 var(--serif);letter-spacing:.1em;
+  mask:radial-gradient(ellipse at 27% 25%,#0004 .4px,#000 1px) 0 0/6px 7px;
+}
+.issued .stamp {animation:press .38s .15s both}
+@keyframes press {
+  0% {opacity:0;transform:rotate(-14deg) scale(1.65)}
+  55% {opacity:1;transform:rotate(-9deg) scale(.94)}
+  75% {transform:rotate(-9deg) scale(1.04)}
+}
+.issued .copy {animation:issue .22s ease-out both}
+@keyframes issue {from {transform:translateY(-8px);opacity:.85}}
+.editor {margin:16px 0}
+textarea {
+  display:block;font:inherit;font-size:20px;color:var(--ink);background:#fff8;
+  border:1px solid var(--hair);border-radius:2px;margin:8px 0 14px;padding:12px;width:100%;resize:vertical;
+}
+textarea:focus-visible,.examples button:focus-visible {outline-color:var(--ink)}
+.examples {display:flex;gap:12px;flex-wrap:wrap}
+.examples button {color:var(--ink);font-size:15px;padding:4px 9px;border:1px solid #103c35a0}
+button {background:none;border:0;font:inherit;font-weight:700;border-radius:4px;color:inherit;cursor:pointer;touch-action:manipulation}
+button:hover {background:#fff2}
+button:active {transform:translateY(2px)}
+button:focus-visible,textarea:focus-visible,summary:focus-visible,select:focus-visible {outline:3px solid var(--gold);outline-offset:4px}
+.actions {gap:16px;margin:28px 0 16px}
+.actions button {min-height:52px;padding:0 30px;font-size:18px;border:1px solid #f8efd68c}
+.actions .primary {background:var(--gold);color:var(--ink);box-shadow:0 3px #b78533;min-width:180px;border:none}
+.primary:hover {background:#ffd77a}
+.actions .replay {padding:0 2px;font-size:15px;border:0}
+.actions select {
+  margin-left:auto;width:7.2em;min-height:44px;background:transparent;color:var(--paper);
+  font-family:inherit;font-size:15px;font-weight:700;border:none;cursor:pointer;
+}
+.actions option {background:var(--paper);color:var(--ink)}
+.replay:hover {background:none;text-decoration:underline}
+footer {font-size:14px;color:#d0dfcf}
+details {border-top:1px solid #f8efd658;padding:14px 0;margin-top:18px}
+summary {cursor:pointer}
+ol {padding:0;list-style:none}
+li {border-top:1px dotted #f8efd63d;padding:10px 0}
+li code {display:inline-block;font:14px var(--mono);color:var(--gold);min-width:16ch}
+@media (max-width:760px) {
+  main {width:min(94vw,590px);margin:18px auto}
+  header {margin:0 2px 16px}
+  .brand {gap:7px}
+  .brand span {display:none}
+  .brand svg {width:29px}
+  .service {font-size:13px}
+  .ticket {grid-template-columns:minmax(0,1fr)}
+  .stub {
+    flex-direction:row;gap:10px;justify-content:center;padding:4px 14px;
+    mask:radial-gradient(circle at 50% 0,transparent 4px,#000 4.5px) 0 0/16px 100%;
+    border-right:0;border-bottom:1.5px dashed #8d713e88;
+  }
+  .stub strong {font-size:20px}
+  .stub p {font-size:11px;margin-bottom:0}
+  .art {width:98px;margin:0}
+  .copy {mask:radial-gradient(circle at 50% 100%,transparent 4px,#000 4.5px) 0 0/16px 100%;padding:20px 21px 25px}
+  .heading {padding-bottom:12px}
+  .heading small,.stamp small {font-size:10px}
+  h1 {font-size:clamp(21px,6.7vw,30px);letter-spacing:.04em}
+  .serial::before {width:95px;height:20px;margin-bottom:3px}
+  .subject {padding:12px 0;gap:10px}
+  #topic {font-size:16px}
+  .label,label {font-size:13px;letter-spacing:.06em}
+  .opinion {padding:15px 0 18px}
+  #answer {font-size:clamp(22px,5vw,28px)}
+  .stamp {padding:9px 12px;border-width:3px;outline-offset:-6px}
+  .steps {gap:12px}
+  .actions {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:21px 3px 8px}
+  .actions button {padding:0 6px;min-width:0;min-height:48px}
+  .actions .replay,.actions select {margin:auto;min-height:44px}
+  footer {text-align:center;font-size:12px}
+  li code {display:block;margin-bottom:3px}
+}
+@media (max-width:370px) {
+  .copy {padding:18px 13px 22px}
+  .stamp {font-size:20px;padding:10px}
+  .steps {gap:7px}
+  .serial {font-size:11px}
+  .serial::before {width:75px}
+}
+@media (prefers-reduced-motion:reduce) {* {animation:none!important}}
+</style>
+</head>
+<body>
+<p id="setup">请打开仓库根目录的 <code>closed-source.html</code>。此文件是排版模板。</p>
+<main id="office" hidden>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" width="38" height="35" viewBox="0 0 38 35" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M7 22v-19h24v19M12 9h14m-14 5h10M7 17H5l-3 6v9h34v-9l-3-6h-2"/>
+      <path d="M2 23h11l2 3h8l2-3h11" stroke="#f9c458"/>
+    </svg>
+    <strong>Closed Source</strong><span>工单办结处</span>
+  </div>
+  <div class="service">离线营业中</div>
+</header>
+<section class="ticket" id="ticket" aria-label="工单">
+  <aside class="stub">
+    <svg class="art" viewBox="0 0 260 260" aria-hidden="true" stroke="#103c35" fill="#103c35">
+      <circle cx="130" cy="130" r="125" stroke-width="2" fill="none"/>
+      <circle cx="130" cy="130" r="119" stroke-width="1" fill="#ffe7a3"/>
+      <circle cx="130" cy="130" r="89" stroke="#ca9034" stroke-opacity=".5" stroke-width="57" stroke-dasharray="3 6" fill="none"/>
+      <path d="M49 105l3 9 8 4-8 4-3 8-3-8-8-4 8-4zM204 77l3 8 8 3-8 3-3 9-3-9-8-3 8-3zM190 54l2 6 5 2-5 2-2 5-2-5-6-2 6-2z" fill="#f8efd6" stroke-width="1.5"/>
+      <g id="exhibits" stroke-width="3" fill="#f8efd6">
+        <g id="file" transform="rotate(-15 64 152)">
+          <rect x="32" y="125" width="48" height="62" rx="2"/>
+          <path d="M41 139h28m-28 8h19m-19 8h24" stroke-width="2"/>
+          <circle cx="53" cy="168" r="7" stroke="#bb3425"/>
+        </g>
+        <use href="#file" transform="translate(260 0) scale(-1 1)"/>
+      </g>
+      <g stroke-width="3">
+        <rect x="63" y="190" width="134" height="18" rx="4" fill="#d59443"/>
+        <rect x="52" y="183" width="156" height="11" rx="3" fill="#f8efd6"/>
+        <path d="M94 200h72" stroke-linecap="round" stroke="#f8efd6"/>
+      </g>
+      <g id="beetle" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+        <g id="limbs" fill="none">
+          <path d="M118 84Q112 58 95 56M91 132l-15-6-4-13M94 142l-21 6-4 10M110 162l-10 17h-9"/>
+          <circle cx="92" cy="56" r="4" fill="#103c35"/>
+        </g>
+        <use href="#limbs" transform="translate(260 0) scale(-1 1)"/>
+        <path d="M89 133C88 88 101 74 130 74s42 14 41 59Z"/>
+        <g id="eyes" stroke="none">
+          <ellipse cx="116" cy="98" rx="11" ry="13" fill="#f8efd6"/>
+          <ellipse cx="144" cy="98" rx="11" ry="13" fill="#f8efd6"/>
+          <circle cx="113" cy="99" r="5"/><circle cx="141" cy="99" r="5"/>
+        </g>
+        <path d="M130 116C90 106 75 126 93 153Q104 171 130 171Q156 171 167 153C185 126 170 106 130 116Z" fill="#df482d"/>
+        <path d="M130 116v54"/>
+        <g stroke="none">
+          <circle cx="106" cy="135" r="7"/><circle cx="154" cy="135" r="7"/>
+          <circle cx="115" cy="155" r="5"/><circle cx="145" cy="155" r="5"/>
+        </g>
+      </g>
+      <g id="glass" stroke-width="3.5">
+        <path d="M62 182V107a68 68 0 0 1 136 0v75Z" fill="#f8efd6" fill-opacity=".15"/>
+        <path d="M75 98q4-30 35-42M185 122v34" stroke="#fff9e6" stroke-linecap="round" stroke-width="7" fill="none"/>
+        <circle cx="130" cy="31" r="8" fill="#f8efd6"/>
+      </g>
+    </svg>
+    <div><strong id="edition"></strong><p id="stubline"></p></div>
+  </aside>
+  <div class="copy">
+    <div class="heading">
+      <div><h1 id="heading"></h1><small>DEPT. OF ISSUE CLOSURE</small></div>
+      <span class="serial" id="serial"></span>
+    </div>
+    <div id="receipt">
+      <div class="subject"><span class="label">申请事项</span><bdi id="topic"></bdi></div>
+      <div class="opinion" role="status" aria-atomic="true">
+        <span class="label" id="decision"></span>
+        <p id="answer"></p>
+      </div>
+      <div class="sign">
+        <div class="steps" id="steps">
+          <span class="round" id="first">初审</span><span class="round" id="second">二审</span><span class="round" id="last">终审</span>
+        </div>
+        <div class="stamp"><span id="stamp"></span><small>NOT PLANNED</small></div>
+      </div>
+    </div>
+    <div id="editor" class="editor" hidden>
+      <label for="request">填一句想让我们拒绝的话</label>
+      <textarea id="request" placeholder="能不能加个暗色模式？" maxlength="64" rows="3" autocomplete="off" spellcheck="false" required></textarea>
+      <div class="examples">
+        <button id="bug">报个错</button><button id="feature">提个需求</button><button id="hello">打声招呼</button>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="actions">
+  <button id="appeal" class="primary">我要上诉</button>
+  <button id="new">换一单</button>
+  <select id="program" aria-label="选剧" autocomplete="off"><option id="program-label" value="">选剧</option></select>
+  <button id="replay" class="replay">↻　重播文物专场</button>
+</div>
+<footer><span id="ending" hidden>本剧终。再上诉将随机抽取普通回执。<br></span>本机试玩，不会提交到 GitHub。刷新即清空。</footer>
+<details id="archive" hidden>
+  <summary id="history-label"></summary>
+  <ol id="history"></ol>
+</details>
+</main>
+<script type="application/json" id="closed-source-data">/* CORPUS */</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const source = $('closed-source-data').textContent;
+if (source.startsWith('{')) {
+  const { replies, arcs } = JSON.parse(source);
+  const { choose } = (function () {
+    const module = { exports: {} };
+    const require = name => {
+      if (name === '../stories.json') return arcs;
+      throw new Error('Unexpected module: ' + name);
+    };
+    /* ENGINE */
+    return module.exports;
+  })();
+
+  const programs = {
+    museum: ['文物保护专场', '一保存就闪退，能修吗？'],
+    pillar: ['多余的一行', '这行代码看着没用，能删掉吗？'],
+    payroll: ['异常入职', '这个异常怎么天天都在？'],
+    weekly: ['每周一见', '上周修好的 Bug 怎么又来了？'],
+    freeze: ['解冻申请', '能把这条需求解冻吗？'],
+    neck: ['意见不合', '新功能的事，产品和开发谈妥了吗？'],
+    flood: ['需求汛期', '能往需求池再加一条吗？'],
+    plan: ['暗色模式', '能不能加个暗色模式？'],
+    chair: ['转接人工', '麻烦转一下人工。'],
+    meeting: ['临时会议', '要不咱们开个会？'],
+    button: ['谁来复议', '我要申请换个人重新审理。'],
+    door: ['门外有声', '我反对！里面的人听到了吗？']
+  };
+  const museum = '【文物保护】' + programs.museum[1];
+  let title, receipts, story, editing = false;
+  const request = $('request');
+  const rounds = [$('first'), $('second'), $('last')];
+
+  function display() {
+    const n = receipts.length;
+    const current = receipts.at(-1);
+    const special = !editing && story && n <= 3;
+    const exhibit = special && story.id === 'museum';
+    $('editor').hidden = !editing;
+    $('receipt').hidden = editing;
+    $('archive').hidden = editing || n < 2;
+    $('heading').textContent = editing ? '工单申请表' : '不予办理回执';
+    $('edition').textContent = editing ? '欢迎贡献' : special ? programs[story.id][0] : '工单存根';
+    $('stubline').textContent = editing ? 'NEW ISSUE' : special ? 'ACT 0' + n + ' / 03' : 'RECEIPT NO. ' + n;
+    $('glass').style.display = exhibit && n >= 2 ? '' : 'none';
+    $('exhibits').style.display = exhibit && n === 3 ? '' : 'none';
+    $('serial').textContent = editing ? 'PENDING' : current.id;
+    $('new').textContent = editing ? '取消' : '换一单';
+    $('ending').hidden = !(special && n === 3);
+    $('appeal').textContent = editing ? '递交申请' : n === 1 ? '我要上诉' : n === 2 ? '再次上诉' : '继续上诉';
+    if (editing) return;
+    $('topic').textContent = title === museum ? title.slice('【文物保护】'.length) : title;
+    $('decision').textContent = special ? ['初审意见','二审意见','终审意见'][n-1] : n === 1 ? '处理意见' : '第 ' + (n-1) + ' 次上诉';
+    $('answer').textContent = current.text;
+    $('stamp').textContent = n === 1 ? '已驳回' : exhibit && n === 3 ? '一并收藏' : '维持原判';
+    $('steps').hidden = !special;
+    for (const [i, round] of rounds.entries()) {
+      round.className = 'round ' + (i === n-1 ? 'current' : i < n-1 ? 'past' : '');
+    }
+  }
+
+  function issue(subject, opener) {
+    if (subject !== undefined) {
+      title = subject;
+      receipts = [];
+      $('history').replaceChildren();
+      $('archive').open = false;
+    }
+    const history = receipts.map(r => r.id);
+    // Screening a chosen episode fixes only the first draw. Appeals always use the engine.
+    const next = opener ?? choose(replies, { kind:'issue', title, history, reopened:!!history.length }, new Set(history));
+    if (history.length) {
+      const previous = receipts.at(-1);
+      const li = document.createElement('li');
+      const id = document.createElement('code');
+      id.textContent = previous.id;
+      li.append(id, previous.text);
+      $('history').prepend(li);
+      $('history-label').textContent = '查阅本单前 ' + history.length + ' 张回执';
+    } else {
+      story = arcs.stories.find(s => s.start === next.id);
+    }
+    receipts.push(next);
+    editing = false;
+    $('ticket').classList.remove('issued');
+    display();
+    void $('ticket').offsetWidth;
+    $('ticket').classList.add('issued');
+  }
+
+  $('appeal').addEventListener('click', () => {
+    if (!editing) return issue();
+    const value = request.value.trim();
+    if (!value) {
+      request.setCustomValidity('请先写一句话，给拒绝一个机会。');
+      return request.reportValidity();
+    }
+    issue(value);
+  });
+  $('new').addEventListener('click', () => {
+    editing = !editing;
+    display();
+    if (editing) {
+      request.value = '';
+      request.setCustomValidity('');
+      request.focus();
+    }
+  });
+  $('replay').addEventListener('click', () => issue(museum));
+  const program = $('program');
+  $('program-label').textContent = '选剧 · ' + arcs.stories.length + ' 部';
+  for (const arc of arcs.stories) {
+    const option = document.createElement('option');
+    option.value = arc.id;
+    option.textContent = programs[arc.id][0];
+    program.append(option);
+  }
+  program.addEventListener('change', () => {
+    const arc = arcs.stories.find(s => s.id === program.value);
+    if (!arc) return;
+    issue(programs[arc.id][1], replies.find(r => r.id === arc.start));
+    program.value = '';
+  });
+  request.addEventListener('input', () => request.setCustomValidity(''));
+  for (const [id, sample] of Object.entries({
+    bug: '修复一个 Bug 后，又多了两个。', feature: '能不能加个暗色模式？', hello: '你好，这里有人吗？'
+  })) {
+    $(id).addEventListener('click', () => {
+      request.value = sample;
+      request.setCustomValidity('');
+      request.focus();
+    });
+  }
+  $('setup').hidden = true;
+  $('office').hidden = false;
+  issue(museum);
+}
+</script>
+</body>
+</html>

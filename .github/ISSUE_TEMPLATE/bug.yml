@@ -1,0 +1,22 @@
+name: 报告故障 · Report a bug
+description: 让一个 Bug 取得正式编制。自动回复并关闭。Auto-closed.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这里是整活区。** 机器人会用中文回复并关闭这张工单。真实问题请去[人工服务台](https://github.com/Show-o4210/ClosedSource/issues/1)，请勿提交敏感信息。
+        This is a joke project. Expect a Chinese reply and automatic closure. No sensitive details, please.
+  - type: textarea
+    id: message
+    attributes:
+      label: 发生了什么？ / What happened?
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 参与确认 / Consent
+      options:
+        - label: 我知道这张工单会被自动关闭。I understand this will be closed automatically.
+          required: true

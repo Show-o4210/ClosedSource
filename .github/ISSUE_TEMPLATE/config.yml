@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 人工服务台 · Real feedback
+    url: https://github.com/Show-o4210/ClosedSource/issues/1
+    about: 真实故障、文案纠错、侵权和移除请求请在此留言。No auto-rejection.
+  - name: 安全问题 · Security
+    url: https://github.com/Show-o4210/ClosedSource/blob/main/SECURITY.md
+    about: 请勿在公开工单中披露漏洞。Never post sensitive details here.

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="266" viewBox="0 0 1000 266" role="img" aria-labelledby="title desc">
+  <title id="title">Closed Source</title>
+  <desc id="desc">Open source. Closed issues. A ticket stamped REJECTED.</desc>
+  <defs>
+    <pattern id="bar" width="27" height="38" patternUnits="userSpaceOnUse">
+      <path fill="#182927" d="M0 0h2v38H0zM5 0h6v38H5zM15 0h1v38h-1zM19 0h4v38h-4z"/>
+    </pattern>
+  </defs>
+  <path fill="#faf5e8" stroke="#b5ad97" stroke-width="2" d="M14 2H986Q998 2 998 14V112a21 21 0 0 0 0 42V252Q998 264 986 264H14Q2 264 2 252V154a21 21 0 0 0 0-42V14Q2 2 14 2Z"/>
+  <path d="M713 2V264" stroke="#998e79" stroke-width="2" stroke-dasharray="7 8"/>
+  <g fill="#182927" font-family="monospace">
+    <text x="56" y="52" font-size="18" letter-spacing="3">DEPT. OF ISSUE CLOSURE</text>
+    <text x="661" y="52" font-size="18" text-anchor="end">CS / 0001</text>
+    <path d="M56 70H662" stroke="#182927" stroke-width="2"/>
+    <text x="51" y="159" font-family="Helvetica,Arial,sans-serif" font-size="83" font-weight="bold" letter-spacing="-4">Closed Source</text>
+    <text x="56" y="218" font-size="30">Open source. Closed issues.</text>
+    <rect x="761" y="38" width="183" height="33" fill="url(#bar)"/>
+    <g transform="rotate(-12 853 133)" fill="#b93225" stroke="#b93225">
+      <rect x="736" y="97" width="234" height="72" rx="6" stroke-width="5" fill="none"/>
+      <rect x="743" y="104" width="220" height="58" rx="2" stroke-width="1.5" fill="none"/>
+      <text x="853" y="147" font-size="40" text-anchor="middle" font-weight="bold" letter-spacing="2">REJECTED</text>
+    </g>
+    <text x="853" y="224" text-anchor="middle" font-size="18" letter-spacing="2">KEEP THIS STUB</text>
+  </g>
+</svg>
